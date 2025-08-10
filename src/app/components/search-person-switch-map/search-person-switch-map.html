@@ -1,0 +1,10 @@
+<div>
+	<h3>Recherche avec Rxjs</h3>
+	<input [formControl]="searchTextFormControl" placeholder="Rechercher un nom ou un prénom...">
+	<div>Nombre de résultats: - {{numberOfResults$ | async }} </div>
+	<ul>
+		@for(person of results$ | async; track person) {
+			<li>{{ person.firstName }} {{person.lastName}} - {{ person.birthDate | date: 'shortDate' : '': 'fr-FR'}}</li>
+		}
+	</ul>
+</div>

@@ -1,0 +1,11 @@
+<div>
+    <h3>Recherche avec Rxjs et HttpResource</h3>
+	<input [formControl]="searchTextFormControl" placeholder="Rechercher un nom ou un prénom...">
+	@let persons = results$ | async;
+	<div>Nombre de résultats: {{ persons?.length }}</div>
+	<ul>
+		@for(person of persons; track person) {
+			<li>{{ person.name }}-{{person.username}} - {{ person.address.city}}</li>
+		}
+	</ul>
+</div>
