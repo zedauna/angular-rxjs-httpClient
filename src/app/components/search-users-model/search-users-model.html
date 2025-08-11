@@ -1,0 +1,10 @@
+<div>
+    <h3>Recherche avec Rxjs et  signal Model</h3>
+	<input [(ngModel)]="searchTextFormControl" placeholder="Rechercher un nom ou un prénom...">
+	<div>Nombre de résultats: {{results()?.length}}</div>
+	<ul>
+		@for(person of results(); track person) {
+			<li>{{ person.name }}-{{person.username}} - {{ person.address.city}}</li>
+		}
+	</ul>
+</div>

@@ -3,10 +3,13 @@ import { SearchPerson } from '../../components/search-person/search-person.js';
 import { SearchPersonSwitchMap } from '../../components/search-person-switch-map/search-person-switch-map.js';
 import { SearchUsers } from '../../components/search-users/search-users.js';
 import { SearchUsersHttpResource } from '../../components/search-users-http-resource/search-users-http-resource.js';
+import { SearchUsersSignal } from '../../components/search-users-signal/search-users-signal.js';
+import { SearchUsersModel } from '../../components/search-users-model/search-users-model.js';
 
 @Component({
   selector: 'app-home',
-  imports: [SearchPerson,SearchPersonSwitchMap,SearchUsers,SearchUsersHttpResource],
+  standalone:true,
+  imports: [SearchPerson,SearchPersonSwitchMap,SearchUsers,SearchUsersHttpResource,SearchUsersSignal,SearchUsersModel],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })

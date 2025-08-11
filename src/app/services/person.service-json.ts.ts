@@ -1,15 +1,16 @@
 import { computed, inject, Injectable, Signal } from '@angular/core';
 import { map, Observable } from 'rxjs';
-import { Person, Users } from '../models/person.model.js';
+import { Users } from '../models/person.model.js';
 import { HttpClient } from '@angular/common/http';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { apiUrlUsers } from '../../../env.config.js';
 
 @Injectable({
   providedIn: 'root',
 })
 export class PersonServiceJsonTs {
   private http: HttpClient = inject(HttpClient);
-  private apiUrl = 'https://jsonplaceholder.typicode.com/users';
+  private apiUrl = apiUrlUsers;
 
   getUsers(): Observable<Users[]> {
     return this.http.get<Users[]>(this.apiUrl).pipe(

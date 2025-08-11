@@ -1,0 +1,1 @@
+export const apiUrlUsers:string = 'https://jsonplaceholder.typicode.com/users';

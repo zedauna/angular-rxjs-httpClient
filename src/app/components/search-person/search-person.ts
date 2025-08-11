@@ -11,6 +11,7 @@ registerLocaleData(localeFr);
 
 @Component({
   selector: 'app-search-person',
+  standalone:true,
   imports: [ReactiveFormsModule,FormsModule,CommonModule],
   templateUrl: './search-person.html',
   styleUrl: './search-person.css'

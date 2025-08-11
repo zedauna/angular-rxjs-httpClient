@@ -10,6 +10,7 @@ registerLocaleData(localeFr);
 
 @Component({
   selector: 'app-search-users-http-resource',
+  standalone:true,
   imports: [ReactiveFormsModule,FormsModule,CommonModule],
   templateUrl: './search-users-http-resource.html',
   styleUrl: './search-users-http-resource.css'

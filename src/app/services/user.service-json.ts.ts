@@ -1,27 +1,29 @@
+import { apiUrlUsers } from './../../../env.config';
 import { Users } from './../models/person.model';
-import { HttpErrorResponse, httpResource } from '@angular/common/http';
-import { computed, Injectable, Signal } from '@angular/core';
+import { HttpErrorResponse, httpResource, HttpResourceRef } from '@angular/common/http';
+import { computed, Injectable, ResourceStatus, Signal, WritableSignal } from '@angular/core';
 import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UserServiceJsonTs {
-    private apiUrl = 'https://jsonplaceholder.typicode.com/users';
 
-    // doc : https://blog.angular.dev/seamless-data-fetching-with-httpresource-71ba7c4169b9
-    // :HppResourceRef<Users[]>
-    private dataRessource= httpResource<Users[]>(()=>this.apiUrl,{
+    private apiUrl =apiUrlUsers;
+
+    private dataRessource:HttpResourceRef<Users[]>= httpResource<Users[]>(()=>this.apiUrl,{
       defaultValue:[]
     });
 
-    Users =this.dataRessource.value;
+    Users:WritableSignal<Users[]> =this.dataRessource.value;
     UsersErrors=this.dataRessource.error as Signal<HttpErrorResponse | undefined>;
-    UsersStatut=this.dataRessource.status;
-    UsersIsLoading=this.dataRessource.isLoading;
+    UsersStatut:Signal<ResourceStatus>=this.dataRessource.status;
+    UsersIsLoading:Signal<boolean>=this.dataRessource.isLoading;
 
     search(term: string): Observable<Users[]> {
+
     const delay = Math.round(Math.random() * 400) + 100;
+    
     const filteredData = computed(() => {
       return (
         this.Users()?.filter(

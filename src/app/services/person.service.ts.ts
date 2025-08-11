@@ -37,7 +37,6 @@ export class PersonServiceTs {
 			item.firstName.toLowerCase().includes(term.toLowerCase()) ||
 			item.lastName.toLowerCase().includes(term.toLowerCase())
 		);
-    
 		return new Observable(observer => {
 			setTimeout(() => {
 				observer.next(filteredData);

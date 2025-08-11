@@ -10,6 +10,7 @@ registerLocaleData(localeFr);
 
 @Component({
   selector: 'app-search-person-switch-map',
+  standalone:true,
   imports: [ReactiveFormsModule,FormsModule,CommonModule],
   templateUrl: './search-person-switch-map.html',
   styleUrl: './search-person-switch-map.css'
