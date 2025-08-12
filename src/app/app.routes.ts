@@ -1,10 +1,13 @@
 import { Routes } from '@angular/router';
-import { SearchPerson } from './components/search-person/search-person.js';
 import { Home } from './pages/home/home.js';
+import {Dummyjson} from './pages/dummyjson/dummyjson';
 
 export const routes: Routes = [
-    {
-	path: '**',
+  {
+	path: 'home',
 	component: Home
-}
+},{
+  path: '**',
+    component : Dummyjson
+  }
 ];
