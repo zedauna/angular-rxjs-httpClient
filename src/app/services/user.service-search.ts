@@ -16,6 +16,8 @@ export class UserServiceSearch {
       params = params.append("name_like", term);
       // params = params.append("username_like", term);
       return this.http.get<Users[]>(this.apiUrl, { params });
-    
+
   }
+
+
 }

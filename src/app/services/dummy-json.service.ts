@@ -1,9 +1,10 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
 import {apiUrlsDummyJsonProducts, apiUrlsDummyJsonUsers} from '../../../env.config';
-import {map, Observable} from 'rxjs';
-import {User, UsersJson} from '../models/DummyJSON/users';
-import {Product, ProductsJson} from '../models/DummyJSON/products';
+import {catchError, Observable, of, tap} from 'rxjs';
+import {emptyUsersJson, User, UsersJson} from '../models/DummyJSON/users';
+import {emptyProductsJson, Product, ProductsJson} from '../models/DummyJSON/products';
+import {Users} from '../models/person.model';
 
 @Injectable({
   providedIn: 'root'
@@ -11,37 +12,43 @@ import {Product, ProductsJson} from '../models/DummyJSON/products';
 export class DummyJSONService {
 
   private http: HttpClient = inject(HttpClient);
-  private readonly apiUrlUsers :string = apiUrlsDummyJsonUsers;
-  private readonly apiUrlsProducts:string=apiUrlsDummyJsonProducts;
+  private readonly apiUrlUsers: string = apiUrlsDummyJsonUsers;
+  private readonly apiUrlsProducts: string = apiUrlsDummyJsonProducts;
 
   getUsers(): Observable<UsersJson> {
     return this.http.get<UsersJson>(this.apiUrlUsers).pipe(
-      map((userJsonArray) => {
-        return userJsonArray;
+      //tap((response: UsersJson) => console.log('Réponse:', response)),
+      catchError((error) => {
+        console.error('Erreur:', error);
+        return of(emptyUsersJson);
+      })
+    );
+  }
+
+
+  getProducts(): Observable<ProductsJson> {
+    return this.http.get<ProductsJson>(this.apiUrlsProducts).pipe(
+      //tap((response: ProductsJson) => console.log('Réponse:', response)),
+      catchError((error) => {
+        console.error('Erreur:', error);
+        return of(emptyProductsJson);
       })
     );
   }
 
   searchUsers(term: string): Observable<User[]> {
-    term = term.trim();
-    let params = new HttpParams().set('firstName', term);
+    let params = new HttpParams();
+    params = params.append("firstName_like", term);
     return this.http.get<User[]>(this.apiUrlUsers, { params });
 
-  }
-
-  getProducts(): Observable<ProductsJson> {
-    return this.http.get<ProductsJson>(this.apiUrlsProducts).pipe(
-      map((userJsonArray) => {
-        return userJsonArray;
-      })
-    );
   }
 
   searchProducts(term: string): Observable<Product[]> {
     let params = new HttpParams();
     params = params.append("title_like", term);
-    return this.http.get<Product[]>(this.apiUrlUsers, { params });
+    return this.http.get<Product[]>(this.apiUrlsProducts, { params });
 
   }
 
 }
+

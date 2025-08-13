@@ -1,3 +1,15 @@
+export const emptyUsersJson: UsersJson = {
+  users: [],
+  total: 0,
+  limit: 0,
+  skip: 0,
+};
+
+export interface UserSearchParams {
+  firstName?: string;
+  lastName?: string;
+}
+
 export interface UsersJson {
   users: User[];
   total: number;

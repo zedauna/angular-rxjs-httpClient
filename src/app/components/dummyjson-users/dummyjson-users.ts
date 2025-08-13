@@ -1,9 +1,10 @@
-import {Component, computed, inject, model, Signal} from '@angular/core';
+import {Component, computed, effect, inject, model, Signal} from '@angular/core';
 import {DummyJSONService} from '../../services/dummy-json.service';
-import {User, UsersJson} from '../../models/DummyJSON/users';
+import {emptyUsersJson, User, UsersJson} from '../../models/DummyJSON/users';
 import {toObservable, toSignal} from '@angular/core/rxjs-interop';
 import {FormsModule} from '@angular/forms';
 import {debounceTime, startWith, switchMap} from 'rxjs';
+import {HttpClient} from '@angular/common/http';
 
 @Component({
   selector: 'app-dummyjson-users',
@@ -18,15 +19,18 @@ export class DummyjsonUsers {
 
   private DummyJSONService=inject(DummyJSONService);
 
-  usersJson: Signal<UsersJson|undefined> = toSignal(this.DummyJSONService.getUsers());
-
-  users=computed(() => this.usersJson()?.users);
-  total=computed(()=>this.usersJson()?.total);
-
   searchTextFormControl=model('')
+  usersJson: Signal<UsersJson> = toSignal(this.DummyJSONService.getUsers(), { initialValue: emptyUsersJson});
+
+  users=computed(() => this.usersJson().users);
+  total=computed(()=>this.usersJson().total);
+  limit=computed(()=>this.usersJson().limit);
+  skip=computed(()=>this.usersJson().skip);
+
 
   search = computed(()=>({
-    searchTextFormControl:this.searchTextFormControl()
+    searchTextFormControl:this.searchTextFormControl(),
+    //usersJson:this.usersJson()
   }));
 
   results=toSignal<User[]>(
@@ -36,5 +40,11 @@ export class DummyjsonUsers {
       switchMap(search =>this.DummyJSONService.searchUsers(search))
     ),
   );
+
+  constructor() {
+    effect(() => {
+      console.log(this.results())
+    });
+  }
 
 }

@@ -1,9 +1,13 @@
 <div>
-  <h3>Recherche</h3>
+  <h3>Users</h3>
   <input [(ngModel)]="searchTextFormControl" placeholder="Rechercher ...">
 
   <div>
-    <div>Nombre de résultats: - {{total()}} </div>
+    <div>
+      <p>Nombre de résultats: - {{total()}} </p>
+      <p>Nombre de limit: - {{limit()}} </p>
+      <p>Nombre de skip: - {{skip()}} </p>
+    </div>
     <ul>
       @for(user of users(); track user.id){
         <li>{{user.firstName}} - {{user.lastName}}</li>

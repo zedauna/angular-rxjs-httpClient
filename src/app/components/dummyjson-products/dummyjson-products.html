@@ -1,1 +1,18 @@
-<p>dummyjson-products works!</p>
+<div>
+  <h3>Products</h3>
+  <input [(ngModel)]="searchTextFormControl" placeholder="Rechercher ...">
+
+  <div>
+    <div>
+      <p>Nombre de résultats: - {{total()}} </p>
+      <p>Nombre de limit: - {{limit()}} </p>
+      <p>Nombre de skip: - {{skip()}} </p>
+    </div>
+    <ul>
+      @for(p of products(); track p.title){
+        <li>{{p.title}}-{{p.description}}</li>
+      }
+    </ul>
+  </div>
+
+</div>

@@ -1,3 +1,17 @@
+import {UsersJson} from './users';
+
+export const emptyProductsJson: ProductsJson = {
+  products: [],
+  total: 0,
+  limit: 0,
+  skip: 0,
+};
+
+export interface ProductSearchParams {
+  title?: string;
+  description?: string;
+}
+
 export interface ProductsJson {
   products: Product[];
   total:    number;
