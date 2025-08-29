@@ -1,17 +1,16 @@
-import {Component, computed, effect, inject, model, Signal} from '@angular/core';
-import {DummyJSONService} from '../../services/dummy-json.service';
-import {FormsModule, ReactiveFormsModule} from '@angular/forms';
-import {toObservable, toSignal} from '@angular/core/rxjs-interop';
-import {emptyProductsJson, Product} from '../../models/DummyJSON/products';
-import {User} from '../../models/DummyJSON/users';
-import {debounceTime, startWith, switchMap} from 'rxjs';
-
+import { Component, inject, model, computed, effect } from "@angular/core";
+import { toSignal, toObservable } from "@angular/core/rxjs-interop";
+import { ReactiveFormsModule, FormsModule } from "@angular/forms";
+import { startWith, filter, map, distinctUntilChanged, debounceTime, switchMap } from "rxjs";
+import { emptyProductsJson, Product } from "../../models/DummyJSON/products.js";
+import { DummyJSONService } from "../../services/dummy-json.service.js";
+import { CommonModule } from "@angular/common";
 
 @Component({
   selector: 'app-dummyjson-products',
   standalone: true,
   imports: [
-    ReactiveFormsModule,FormsModule
+    ReactiveFormsModule,FormsModule,CommonModule
   ],
   templateUrl: './dummyjson-products.html',
   styleUrl: './dummyjson-products.css'
@@ -35,6 +34,10 @@ export class DummyjsonProducts {
   results=toSignal<Product[]>(
     toObservable(this.searchTextFormControl).pipe(
       startWith(''),
+      filter(search => !search),
+      filter(search => length >=2),
+      map(search => search.trim()),
+      distinctUntilChanged(),
       debounceTime(500),
       switchMap(search =>this.DummyJSONService.searchProducts(search))
     ),

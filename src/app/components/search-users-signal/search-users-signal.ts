@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal, WritableSignal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { debounceTime, startWith, switchMap } from 'rxjs';
+import {debounceTime, distinctUntilChanged, filter, map, startWith, switchMap} from 'rxjs';
 import { Users } from '../../models/person.model.js';
 import { UserServiceSearch } from '../../services/user.service-search.js';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -28,6 +28,10 @@ export class SearchUsersSignal {
 results=toSignal<Users[]>(
   toObservable(this.searchTextFormControl).pipe(
     startWith(''),
+    filter(search => !search),
+    filter(search => length >=2),
+    map(search => search.trim()),
+    distinctUntilChanged(),
     debounceTime(500),
     switchMap(search =>this.personService.search(search))
   ),

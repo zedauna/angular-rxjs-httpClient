@@ -1,10 +1,13 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient, HttpParams} from '@angular/common/http';
-import {apiUrlsDummyJsonProducts, apiUrlsDummyJsonUsers} from '../../../env.config';
+import {apiUrlsDummyJsonComments, apiUrlsDummyJsonProducts, apiUrlsDummyJsonUsers} from '../../../env.config';
 import {catchError, Observable, of, tap} from 'rxjs';
 import {emptyUsersJson, User, UsersJson} from '../models/DummyJSON/users';
 import {emptyProductsJson, Product, ProductsJson} from '../models/DummyJSON/products';
-import {Users} from '../models/person.model';
+import { CommentJson } from '../models/DummyJSON/comments.js';
+
+type ApiResponseComment<T>=()=>{data :T, error?:string|null};
+type ApiResponseCommentId<T,P>=(params :P)=>{data :T, error?:string|null};
 
 @Injectable({
   providedIn: 'root'
@@ -14,6 +17,7 @@ export class DummyJSONService {
   private http: HttpClient = inject(HttpClient);
   private readonly apiUrlUsers: string = apiUrlsDummyJsonUsers;
   private readonly apiUrlsProducts: string = apiUrlsDummyJsonProducts;
+  private readonly apiUrlsComments: string = apiUrlsDummyJsonComments;
 
   getUsers(): Observable<UsersJson> {
     return this.http.get<UsersJson>(this.apiUrlUsers).pipe(
@@ -24,7 +28,6 @@ export class DummyJSONService {
       })
     );
   }
-
 
   getProducts(): Observable<ProductsJson> {
     return this.http.get<ProductsJson>(this.apiUrlsProducts).pipe(

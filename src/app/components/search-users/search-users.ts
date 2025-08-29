@@ -2,7 +2,7 @@ import { Component, effect, inject } from '@angular/core';
 import { PersonServiceJsonTs } from '../../services/person.service-json.ts.js';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Users } from '../../models/person.model.js';
-import { debounceTime, Observable, startWith, switchMap } from 'rxjs';
+import {debounceTime, distinctUntilChanged, filter, Observable, startWith, switchMap} from 'rxjs';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import { CommonModule, registerLocaleData } from '@angular/common';
@@ -18,7 +18,7 @@ registerLocaleData(localeFr);
 })
 export class SearchUsers {
   private personService = inject(PersonServiceJsonTs);
-  
+
   // data = toSignal(this.personService.getUsers());
   // constructor() {
   //   effect(()=>console.log(this.data()))
@@ -28,6 +28,9 @@ export class SearchUsers {
 
 	results$: Observable<Users[]> = this.searchTextFormControl.valueChanges.pipe(
     startWith(''),
+    filter(search => !search),
+    filter(search => length >=2),
+    distinctUntilChanged(),
     debounceTime(500),
 		switchMap((searchText: string | null) => {
 			const search = searchText ? searchText : '';

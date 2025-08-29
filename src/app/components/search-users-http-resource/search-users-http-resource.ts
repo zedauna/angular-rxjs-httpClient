@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { UserServiceJsonTs } from '../../services/user.service-json.ts.js';
-import { debounceTime, Observable, startWith, switchMap } from 'rxjs';
+import {debounceTime, distinctUntilChanged, filter, Observable, startWith, switchMap} from 'rxjs';
 import { Users } from '../../models/person.model.js';
 import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 
@@ -22,6 +22,9 @@ export class SearchUsersHttpResource {
 
 	results$: Observable<Users[]> = this.searchTextFormControl.valueChanges.pipe(
     startWith(''),
+    filter(search => !search),
+    filter(search => length >=2),
+    distinctUntilChanged(),
     debounceTime(500),
 		switchMap((searchText: string | null) => {
 			const search = searchText ? searchText : '';
